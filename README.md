@@ -8,14 +8,10 @@ DeepSeek Harness 插件：在 Web UI 中直接显示 DeepSeek 账户余额和当
 最新版本见 [npm](https://www.npmjs.com/package/balance-dsh)；装好之后也可以在插件设置卡片里直接检查并更新。
 
 ## 功能
-<img width="501" height="395" alt="image" src="https://github.com/user-attachments/assets/e4959d14-4628-4c6b-9c9f-b1af9a307090" />
-<img width="302" height="74" alt="image" src="https://github.com/user-attachments/assets/cd08f321-0ea1-43b3-ae21-66f8c56f563e" />
-
-
 
 ### 侧边栏余额行
 
-侧边栏展开时贴在底部。两种样式可在配置界面切换：
+侧边栏展开时贴在底部，紧挨「设置」齿轮。两种样式可在配置界面切换：
 
 - **新版（默认）**：上方一行文字信息 + 下方一条扁刻度条。
   - 文字分两段：`今日 ¥21.42`（今天累计消耗）和 `空闲 剩 3h57m`（当前时段 + 距切换还剩多久，高峰为红色、空闲为绿色）。
@@ -52,6 +48,7 @@ DeepSeek Harness 插件：在 Web UI 中直接显示 DeepSeek 账户余额和当
 - **正在写入的那个会话文件不会被反复重读**：按文件修改时间判断，没变过就跳过。
 - 一个很大的历史会话（几十 MB）首次被读到时会有约 1 秒的一次性开销，之后按修改时间跳过。
 
+如果你觉得仍然卡，可以在配置界面把「今日消耗」关掉，插件就只剩余额查询（一次网络请求 / 60 秒）。
 
 ### 余额与使用统计
 
