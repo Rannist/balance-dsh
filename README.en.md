@@ -275,7 +275,7 @@ You can also override values in the plugin registration entry (or `cordis.patch.
       outputCnyPerMillion: 4
 ```
 
-> Note: the plugin already applies peak / off-peak billing automatically (peak price = list price × multiplier). **Do not set `config.peak: true`** — it would double the amount.
+> Note: the plugin already applies peak / off-peak billing automatically (peak price = list price × multiplier, 2 by default). To change the multiplier set `peakMultiplier`; the legacy `config.peak: true` now has **no effect at all** (`peakMultiplier` takes precedence, so the two never stack and never double).
 
 ## Uninstalling
 

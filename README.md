@@ -275,7 +275,7 @@ dsh plugin --profile desktop add github:Rannist/balance-dsh
       outputCnyPerMillion: 4
 ```
 
-> 注意：插件已自动按高峰 / 空闲时段计费（高峰价 = 目录价 × 倍率），**不要再设置 `config.peak: true`**，否则会重复翻倍。
+> 注意：插件已自动按高峰 / 空闲时段计费（高峰价 = 目录价 × 倍率，倍率默认 2）。要改倍率请设 `peakMultiplier`；旧的 `config.peak: true` 现已**完全无效**（`peakMultiplier` 优先，两者不会叠加，也不会翻倍）。
 
 ## 卸载
 
