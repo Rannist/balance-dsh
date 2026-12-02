@@ -77,9 +77,9 @@ The author suffix is deliberate: DSH command names are globally unique, so a gen
 
 Requires the DeepSeek Harness desktop app. The first three options need neither your profile directory nor a terminal.
 
-### Option 1: search for it in the Plugins page (recommended)
+### Option 1: add it from the Plugins page (recommended)
 
-Top-left **Plugins** → type `balance-dsh` in the search box at the top left → install.
+Left nav **Plugins** → **+ Add plugin** at the top right → enter `balance-dsh` → install.
 
 ### Option 2: install via dsh-market
 
