@@ -6,7 +6,7 @@ A DeepSeek Harness plugin: see your account balance, today's spend, and what the
 
 > **DeepSeek only.** The balance comes from your DeepSeek account and costs are estimated from the official price list. With other providers or self-hosted models the balance is unavailable and costs fall back to Flash pricing — treat those numbers as rough reference only.
 
-## Using it
+## Usage
 
 ### Sidebar balance row
 
