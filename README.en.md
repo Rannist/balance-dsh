@@ -10,7 +10,7 @@ A DeepSeek Harness plugin: see your account balance, today's spend, and what the
 
 ### Sidebar balance row
 
-Sits at the bottom of the expanded sidebar, next to the settings gear.
+Appears at the **bottom** of the expanded sidebar and lays itself out to fit the sidebar width: side by side with the other entries there when there is room, or on a full row of its own when there isn't — nothing is truncated and nothing else gets pushed out.
 
 - **今日 ¥21.42** — today's total spend across all sessions.
 - **空闲 剩 3h57m** — whether it's currently peak or off-peak and how long until it switches (peak red, off-peak green).
