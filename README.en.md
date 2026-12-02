@@ -75,30 +75,52 @@ The author suffix is deliberate: DSH command names are globally unique, so a gen
 
 ## Installation
 
-Requires the DeepSeek Harness desktop app and your profile directory (usually `C:\Users\<you>\.dsh\profiles\desktop\`).
+Requires the DeepSeek Harness desktop app. The first three options need neither your profile directory nor a terminal.
 
-### Option 1: npm (recommended)
+### Option 1: search for it in the Plugins page (recommended)
+
+Top-left **Plugins** → type `balance-dsh` in the search box at the top left → install.
+
+Installed this way, the plugin **comes with update checking**: the settings card reads the latest version from npm on demand and can update in place, with no command line involved.
+
+### Option 2: install via dsh-market
+
+If you have the `dsh-market` plugin, you can also search `balance-dsh` in its marketplace and install from there.
+
+### Option 3: ask DSH to install it in the chat
+
+Send this to DSH as-is:
+
+```
+Please install the balance-dsh plugin into this DeepSeek Harness:
+add the latest published version to the desktop profile, then tell me the version
+you installed and whether DeepSeek Harness needs a restart for it to take effect.
+```
+
+It runs the install itself, reads the version back, and tells you whether a restart is needed — no terminal on your side.
+
+### Option 4: npm
 
 ```powershell
 cd C:\Users\<you>\.dsh\profiles\desktop
 pnpm add balance-dsh
 ```
 
-### Option 2: from a tarball
+### Option 5: from a tarball
 
 ```powershell
 cd C:\Users\<you>\.dsh\profiles\desktop
 pnpm add "file:C:\path\to\balance-dsh-<version>.tgz"
 ```
 
-### Option 3: from GitHub
+### Option 6: from GitHub
 
 ```powershell
 cd C:\Users\<you>\.dsh\profiles\desktop
 dsh plugin --profile desktop add github:Rannist/balance-dsh
 ```
 
-> Installing from npm ships `dsh.bundle.patch`, so the plugin registers itself — **no manual `cordis.patch.yml` edit needed**. Only legacy tarballs and manual installs require the registration:
+> Whichever route you take, the package ships `dsh.bundle.patch`, so the plugin registers itself — **no manual `cordis.patch.yml` edit needed**. Only legacy tarballs and manual installs require the registration:
 
 ```yaml
 # profile cordis.patch.yml (manual installs only)

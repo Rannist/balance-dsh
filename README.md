@@ -75,30 +75,52 @@ DeepSeek Harness 插件：在界面上直接看到账户余额、今日消耗和
 
 ## 安装
 
-前提：已安装 DeepSeek Harness 桌面版，且知道自己的 profile 目录（通常是 `C:\Users\<你的用户名>\.dsh\profiles\desktop\`）。
+前提：已安装 DeepSeek Harness 桌面版。前三种方式不需要知道 profile 目录，也不需要自己敲命令。
 
-### 方式一：通过 npm 安装（推荐）
+### 方式一：在插件页面搜索安装（推荐）
+
+主界面左上角 **「插件」** → 页面左上角搜索 `balance-dsh` → 安装。
+
+用这种方式装的插件**自带检查更新**：设置卡片里点一下就能读到 npm 上的最新版本，有新版可以原地更新，不用再开命令行。
+
+### 方式二：通过 dsh-market 安装
+
+装了 `dsh-market` 插件的话，也可以在它的市场里搜 `balance-dsh` 安装。
+
+### 方式三：在对话里让 DSH 帮你装
+
+把下面这段直接发给 DSH：
+
+```
+请帮我在当前的 DeepSeek Harness 里安装 balance-dsh 插件：
+在 desktop profile 下安装 npm 上的最新版，装完把版本号告诉我，
+并说明要不要重启 DeepSeek Harness 才会生效。
+```
+
+它会自己跑安装命令、回读版本号并告知是否需要重启，你不用碰命令行。
+
+### 方式四：通过 npm 安装
 
 ```powershell
 cd C:\Users\<你的用户名>\.dsh\profiles\desktop
 pnpm add balance-dsh
 ```
 
-### 方式二：从 tarball 安装
+### 方式五：从 tarball 安装
 
 ```powershell
 cd C:\Users\<你的用户名>\.dsh\profiles\desktop
 pnpm add "file:C:\path\to\balance-dsh-<版本>.tgz"
 ```
 
-### 方式三：从 GitHub 安装
+### 方式六：从 GitHub 安装
 
 ```powershell
 cd C:\Users\<你的用户名>\.dsh\profiles\desktop
 dsh plugin --profile desktop add github:Rannist/balance-dsh
 ```
 
-> 用 npm 安装后插件自带 `dsh.bundle.patch`，安装即自动注册，**无需手动改 profile 的 `cordis.patch.yml`**。只有旧版 tarball / 手动方式才需要手动注册：
+> 以上任一方式装完，插件都自带 `dsh.bundle.patch`，安装即自动注册，**无需手动改 profile 的 `cordis.patch.yml`**。只有旧版 tarball / 手动方式才需要手动注册：
 
 ```yaml
 # profile 目录的 cordis.patch.yml（只有手动安装时才需要）
