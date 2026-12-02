@@ -1,5 +1,7 @@
 # balance-dsh
 
+[中文](README.md) | [English](README.en.md)
+
 DeepSeek Harness 插件：在 Web UI 中直接显示 DeepSeek 账户余额和当前会话 token / 金额消耗。
 
 > **仅支持 DeepSeek，暂不支持其他大模型。**
