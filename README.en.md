@@ -81,8 +81,6 @@ Requires the DeepSeek Harness desktop app. The first three options need neither 
 
 Top-left **Plugins** → type `balance-dsh` in the search box at the top left → install.
 
-Installed this way, the plugin **comes with update checking**: the settings card reads the latest version from npm on demand and can update in place, with no command line involved.
-
 ### Option 2: install via dsh-market
 
 If you have the `dsh-market` plugin, you can also search `balance-dsh` in its marketplace and install from there.
