@@ -1,8 +1,8 @@
 # balance-dsh
 
-[中文](README.md) | [English](README.en.md)
+[中文](README.md) | [English](README.en.md) | [Русский](README.ru.md)
 
-A DeepSeek Harness plugin: see your account balance, today's spend, and what the current session has cost, right in the UI.
+A DeepSeek Harness plugin: see your account balance, today's spend, and what the current session has cost, right in the UI. The interface is available in Chinese, English and Russian, and additional language packs can be added without changing the code.
 
 > **DeepSeek only.** The balance comes from your DeepSeek account and costs are estimated from the official price list. With other providers or self-hosted models the balance is unavailable and costs fall back to Flash pricing — treat those numbers as rough reference only.
 
@@ -46,6 +46,18 @@ Top-left **Plugins** → `balance-dsh` → the "Balance & usage" card.
 There is **no save button** — changes save automatically after about 0.35 seconds (the corner shows "Editing… → Saving… → Saved"). "Restore defaults" writes every default back immediately.
 
 The card covers: version and updates, official data sync, refresh interval and low-balance threshold, sidebar style and toggles, cost-line style and button size, scan limits and cache duration, and diagnostics.
+
+### Interface language
+
+Top-left **Plugins** → `balance-dsh` → the "Balance & usage" card → **General** → **Language**.
+
+- Built-in choices: **Follow system**, **简体中文**, **English**, **Русский**.
+- **Follow system** detects the browser/system language and understands regional variants (`ru-RU → ru`, `pt-BR → pt`). If no installed language matches, English is used.
+- A translation without a Russian or custom entry falls back to English first, then to the Chinese source, so a partial translation never shows raw keys.
+- The change applies automatically after saving (about 0.35 s), with no restart.
+- The `/balance-dsh-rannist` and `/balance-dsh-diag` slash commands use the same selected language; their descriptions are refreshed when the language setting changes.
+
+**Add another language:** create `<DSH_HOME>/balance-dsh/locales/<code>.json` (for example `C:\Users\<you>\.dsh\balance-dsh\locales\de.json`) and refresh the page. The pack is discovered at runtime — no rebuild or DSH restart is needed, and the new language immediately appears in the selector. To bundle a language with the plugin, add `locales/<code>.json` to the repository and run `pnpm run build:locales`. Format, plural forms and validation rules are documented in [locales/README.md](locales/README.md).
 
 ### Commands
 
@@ -139,6 +151,7 @@ Top-left **Plugins** → `balance-dsh` → the "Balance & usage" card. Groups, t
 
 | Group | Options |
 |---|---|
+| General | Interface language (follow system / 简体中文 / English / Русский / custom language packs) |
 | Version & updates | Current version, check for updates, update in place |
 | Official sync | Sync method (model sync / free sync), prices and periods, public holidays |
 | Balance | Refresh interval, low-balance threshold |
@@ -155,6 +168,7 @@ You can also override settings in the plugin registration (or `cordis.patch.yml`
 - id: balance
   name: balance-dsh
   config:
+    language: auto                         # optional; auto | zh | en | ru | installed pack code
     apiKey: sk-xxxx                        # optional; falls back to DEEPSEEK_API_KEY
     peakWindows:                           # optional; weekdays by default, as below
       - {start: 9, end: 12}
@@ -186,6 +200,7 @@ If you added the registration manually, remove the `balance` entry from the prof
 - Holiday data comes from a public mirror of State Council announcements (holiday-cn on `cdn.jsdelivr.net`) — read only, nothing reported back.
 - The plugin collects no conversation content and uploads none to third parties.
 - All usage statistics are computed locally from session data.
+- Language packs are read from local JSON files; they are never executed and nothing from them is uploaded.
 
 ## Prices (off-peak, CNY per million tokens)
 

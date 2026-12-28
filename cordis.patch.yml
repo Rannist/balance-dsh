@@ -21,6 +21,7 @@
     - id: balance
       name: balance-dsh
       # config:
+      #   language: auto                # optional; auto | zh | en | ru | any installed locale code
       #   apiKey: sk-xxxx              # optional; else DEEPSEEK_API_KEY env/credential
       #   peakWindows:                  # optional; default Mon-Fri 09-12 / 14-18 Beijing
       #     - {start: 9, end: 12}

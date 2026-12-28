@@ -1,7 +1,7 @@
 {
   "name": "balance-dsh",
-  "version": "2.4.9",
-  "description": "在 DeepSeek Harness 中显示 DeepSeek 账户余额和当前会话 token/费用消耗（含高峰/空闲峰谷计费）。仅支持 DeepSeek 官方模型与账号，暂不支持其他大模型。",
+  "version": "2.5.0",
+  "description": "在 DeepSeek Harness 中显示 DeepSeek 账户余额和当前会话 token/费用消耗（含高峰/空闲峰谷计费），支持中文、英文、俄文及自定义语言包。仅支持 DeepSeek 官方模型与账号，暂不支持其他大模型。",
   "author": "Rannist",
   "type": "module",
   "main": "lib/index.js",
@@ -19,7 +19,9 @@
     "usage",
     "cost",
     "token",
-    "billing"
+    "billing",
+    "localization",
+    "i18n"
   ],
   "dsh": {
     "bundle": {
@@ -33,6 +35,10 @@
   "engines": {
     "node": ">=20"
   },
+  "scripts": {
+    "build:locales": "node scripts/build-locales.mjs",
+    "test": "node scripts/check-i18n.mjs"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/Rannist/balance-dsh"
@@ -44,9 +50,12 @@
   "license": "MIT",
   "files": [
     "lib",
+    "locales",
+    "scripts",
     "cordis.patch.yml",
     "README.md",
-    "README.en.md"
+    "README.en.md",
+    "README.ru.md"
   ],
   "dependencies": {}
 }
