@@ -1,8 +1,8 @@
 # balance-dsh
 
-[中文](README.md) | [English](README.en.md)
+[中文](README.md) | [English](README.en.md) | [Русский](README.ru.md)
 
-DeepSeek Harness 插件：在界面上直接看到账户余额、今日消耗和当前会话花了多少钱。
+DeepSeek Harness 插件：在界面上直接看到账户余额、今日消耗和当前会话花了多少钱。界面支持中文、英文和俄文，并可在不修改代码的情况下添加其他语言包。
 
 > **只支持 DeepSeek。** 余额读 DeepSeek 官方账号，费用按官方价表估算。换用其他厂商或自建模型时余额不可用、费用会回落按 Flash 价估算，数字仅供参照。
 
@@ -46,6 +46,18 @@ DeepSeek Harness 插件：在界面上直接看到账户余额、今日消耗和
 **没有保存按钮**，改动后约 0.35 秒自动保存（左下角显示「修改中… → 保存中… → 已保存」）。点「恢复默认」立刻写回全部默认值。
 
 卡片里能调：版本与更新、官方数据同步、余额刷新间隔与警示阈值、侧边栏样式与开关、消耗行样式与圆钮尺寸、各类扫描上限与缓存时长、数据诊断。
+
+### 界面语言
+
+左上角 **「插件」** → `balance-dsh` →「余额与用量」卡片 → **「通用」** → **「界面语言」**。
+
+- 内置选项：**跟随系统**、**简体中文**、**English**、**Русский**。
+- **跟随系统**会识别浏览器/系统语言，并匹配地区变体（`ru-RU → ru`、`pt-BR → pt`）；没有可用语言时回退英文。
+- 俄语或自定义语言包缺少某条翻译时，先回退英文，再回退中文原文，因此不会露出原始 key。
+- 改完约 0.35 秒自动保存并生效，不需要重启。
+- `/balance-dsh-rannist` 和 `/balance-dsh-diag` 命令也使用所选语言；语言设置变化后，命令描述会自动刷新。
+
+**添加其他语言：** 新建 `<DSH_HOME>/balance-dsh/locales/<code>.json`（例如 `C:\Users\<用户名>\.dsh\balance-dsh\locales\de.json`），刷新页面即可。该语言包会在运行时被发现，无需重新构建或重启 DSH，语言下拉框会立刻出现新选项。若要随插件一起发布，把 `locales/<code>.json` 加进仓库并运行 `pnpm run build:locales`。格式、复数形式和校验规则见 [locales/README.md](locales/README.md)。
 
 ### 命令
 
@@ -139,6 +151,7 @@ dsh plugin --profile desktop add github:Rannist/balance-dsh
 
 | 分组 | 可调项 |
 |---|---|
+| 通用 | 界面语言（跟随系统 / 简体中文 / English / Русский / 用户语言包） |
 | 版本与更新 | 当前版本、检查更新、就地更新 |
 | 官方同步 | 同步方式（模型同步 / 免费同步）、价格与时段、法定节假日 |
 | 余额 | 余额刷新间隔、低余额警示阈值 |
@@ -155,6 +168,7 @@ dsh plugin --profile desktop add github:Rannist/balance-dsh
 - id: balance
   name: balance-dsh
   config:
+    language: auto                         # 可选；auto | zh | en | ru | 已安装语言包代码
     apiKey: sk-xxxx                        # 可选；缺省用 DEEPSEEK_API_KEY 环境变量/凭据
     peakWindows:                           # 可选；默认周一至周五，如下
       - {start: 9, end: 12}
@@ -186,6 +200,7 @@ pnpm remove balance-dsh
 - 节假日数据来自公开的国务院公告镜像（`cdn.jsdelivr.net` 上的 holiday-cn），只读取、不上报。
 - 插件不收集、不上传任何会话内容到第三方。
 - 消费统计完全基于本地会话数据计算。
+- 语言包只从本地 JSON 文件读取，不执行其中的代码，也不会上传任何内容。
 
 ## 价格表（空闲时段价，元/百万 tokens）
 
